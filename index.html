@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hào Khí Việt Nam - Cuộn Phim Lịch Sử</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hành trình cuộn phim lịch sử tái hiện chiến thắng vĩ đại ngày 30/04/1975.">
+    <meta property="og:title" content="Hào Khí Việt Nam - Cuộn Phim Lịch Sử">
+    <meta property="og:description" content="Hành trình cuộn phim lịch sử tái hiện chiến thắng vĩ đại ngày 30/04/1975.">
+    <meta property="og:image" content="assets/images/victory.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Overlay for Autoplay -->
+    <div id="welcome-overlay">
+        <div class="welcome-content">
+            <h1 class="welcome-title">HÀO KHÍ VIỆT NAM</h1>
+            <p class="welcome-subtitle">Kỷ niệm 30 tháng 4</p>
+            <button id="start-btn">BẮT ĐẦU TRẢI NGHIỆM</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="assets/audio/background_music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="cinematic-container">
+        <canvas id="fireworks-canvas"></canvas>
+        
+        <!-- Background Elements -->
+        <div class="waving-bg"></div>
+        <div class="red-tint-overlay"></div>
+        <div class="waving-bg-overlay"></div>
+        <div class="film-grain"></div>
+        <div class="vignette"></div>
+
+        <!-- Horizontal Film Strip -->
+        <div class="film-strip-wrapper">
+            <div class="film-strip-inner" id="film-strip">
+                <!-- Frame 0: Scholar -->
+                <div class="film-frame active">
+                    <div class="frame-bg" style="background-image: url('assets/images/scholar.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/scholar.png" alt="Thư sinh">
+                        <div class="frame-text">
+                            <h3>XẾP BÚT NGHIÊN</h3>
+                            <p>Tâm hồn trẻ hướng về Tổ quốc</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 0.1: Enlisting -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/enlisting.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/enlisting.png" alt="Nhập ngũ">
+                        <div class="frame-text">
+                            <h3>LÊN ĐƯỜNG</h3>
+                            <p>Khoác lên mình màu áo lính anh bộ đội</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 0.2: Farewell -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/farewell.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/farewell.png" alt="Tạm biệt">
+                        <div class="frame-text">
+                            <h3>CHIA TAY</h3>
+                            <p>Tạm biệt quê hương, tiến về tiền tuyến</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 0.3: Marching -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/marching.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/marching.png" alt="Hội quân">
+                        <div class="frame-text">
+                            <h3>HÀNH QUÂN</h3>
+                            <p>Hòa vào đoàn quân trùng điệp</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 1 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/uncle_ho.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/uncle_ho.png" alt="Bác Hồ">
+                        <div class="frame-text">
+                            <h3>LỜI BÁC DẠY</h3>
+                            <p>"Không có gì quý hơn độc lập, tự do"</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 2 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/preparation.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/preparation.png" alt="Chuẩn bị">
+                        <div class="frame-text">
+                            <h3>SẴN SÀNG</h3>
+                            <p>Ý chí giải phóng miền Nam</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 3 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/jungle.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/jungle.png" alt="Chiến đấu">
+                        <div class="frame-text">
+                            <h3>GIAN KHỔ</h3>
+                            <p>Vượt qua bom đạn trường kỳ</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 4 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/city.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/city.png" alt="Giải phóng">
+                        <div class="frame-text">
+                            <h3>TIẾN VỀ THÀNH PHỐ</h3>
+                            <p>Quân đi trong tiếng reo hò</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 5 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/charge.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/charge.png" alt="Tổng tấn công">
+                        <div class="frame-text">
+                            <h3>TỔNG TẤN CÔNG</h3>
+                            <p>Chiến dịch Hồ Chí Minh lịch sử</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 6 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/soldiers.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/soldiers.png" alt="Hào khí">
+                        <div class="frame-text">
+                            <h3>HÀO KHÍ</h3>
+                            <p>Lá cờ đỏ sao vàng tung bay</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frame 7 -->
+                <div class="film-frame">
+                    <div class="frame-bg" style="background-image: url('assets/images/victory.png')"></div>
+                    <div class="frame-content">
+                        <img src="assets/images/victory.png" alt="Chiến thắng">
+                        <div class="frame-text">
+                            <h3>CHIẾN THẮNG</h3>
+                            <p>Húc đổ cổng Dinh Độc Lập</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Overlays -->
+        <div class="hero-flag-wrapper">
+            <div class="waving-flag">
+                <div class="flag-cloth">
+                    <div class="flag-star"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <button class="nav-btn prev-btn" id="prev-btn">&#10094;</button>
+        <button class="nav-btn next-btn" id="next-btn">&#10095;</button>
+
+        <div class="audio-toggle" id="play-hint">30/04 - Vuốt hoặc nhấn nút để xem tiếp</div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

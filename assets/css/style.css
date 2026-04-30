@@ -1,0 +1,282 @@
+:root {
+    --primary-red: #DA251D;
+    --light-red: #ff4d4d;
+    --primary-gold: #FFFF00;
+    --bg-dark: #000000;
+    --frame-width: 80vw;
+    --transition-speed: 1.5s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Welcome Overlay */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--primary-red) 0%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease-out;
+}
+
+.welcome-content {
+    text-align: center;
+    color: var(--primary-gold);
+}
+
+.welcome-title {
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: 10px;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.welcome-subtitle {
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+#start-btn {
+    padding: 1.5rem 3rem;
+    font-size: 1.2rem;
+    background: transparent;
+    color: var(--primary-gold);
+    border: 2px solid var(--primary-gold);
+    cursor: pointer;
+    letter-spacing: 3px;
+    transition: all 0.3s;
+}
+
+#start-btn:hover {
+    background: var(--primary-gold);
+    color: black;
+    box-shadow: 0 0 30px var(--primary-gold);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+.cinematic-container {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+/* Backgrounds */
+.waving-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: url('../images/Viet Nam Peace GIF by PITO.gif') no-repeat center center;
+    background-size: cover; opacity: 0.6; z-index: 1; /* Tăng mạnh để background nổi rõ */
+    filter: sepia(1) saturate(3) hue-rotate(-50deg);
+}
+.red-tint-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(218, 37, 29, 0.4), rgba(0, 0, 0, 0.7));
+    z-index: 2; pointer-events: none;
+}
+.film-grain {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.1; z-index: 60; pointer-events: none;
+}
+.vignette {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.9) 100%),
+                url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Chim_L%E1%BA%A1c.svg/1200px-Chim_L%E1%BA%A1c.svg.png') center/40% no-repeat;
+    opacity: 0.05; /* Họa tiết Chim Lạc ẩn hiện */
+    z-index: 50; pointer-events: none;
+}
+
+/* Film Strip Wrapper - Khôi phục hiển thị dải phim */
+/* Film Strip Wrapper - Chuyển sang xếp chồng để Fade */
+.film-strip-wrapper {
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.film-strip-inner {
+    position: relative;
+    width: var(--frame-width);
+    height: 100%;
+}
+
+/* Film Frame */
+/* Film Frame - Mở rộng và bỏ viền cuộn phim */
+.film-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+    z-index: 1;
+    /* Làm mờ biên ảnh siêu mềm để hòa quyện */
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 95%);
+    mask-image: radial-gradient(circle, black 40%, transparent 95%);
+}
+
+.frame-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(50px) brightness(0.6);
+    transform: scale(1.2);
+    z-index: 1;
+    opacity: 0.3;
+}
+
+.film-frame.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* Xóa bỏ các lỗ đục cuộn phim */
+.film-frame::before, .film-frame::after {
+    display: none;
+}
+
+.frame-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.frame-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Hiệu ứng hào quang đỏ vàng để hòa vào nền */
+    filter: brightness(0.9) contrast(1.1) 
+            drop-shadow(0 0 30px rgba(218, 37, 29, 0.6))
+            drop-shadow(0 0 10px rgba(255, 255, 0, 0.3));
+    opacity: 0.85;
+    transition: transform 8s linear; /* Ken Burns Effect */
+}
+
+.film-frame.active .frame-content img {
+    transform: scale(1.15); /* Phóng to nhẹ khi active */
+}
+
+.frame-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: var(--primary-gold);
+    text-align: center;
+}
+
+.frame-text h3 {
+    font-size: 2rem;
+    letter-spacing: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.frame-text p {
+    font-size: 1.1rem;
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Flag & Canvas */
+#fireworks-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 5; pointer-events: none;
+}
+
+.hero-flag-wrapper {
+    display: none; /* Gỡ bỏ theo yêu cầu */
+    position: absolute; top: 5vh; right: 5%; z-index: 150;
+}
+
+.waving-flag { width: 100px; height: 66px; animation: flagWave 4s ease-in-out infinite; }
+.flag-cloth {
+    width: 100%; height: 100%; background: var(--primary-red);
+    position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.flag-star {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; background: var(--primary-gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+@keyframes flagWave {
+    0%, 100% { transform: rotateY(-15deg) skewY(-2deg); }
+    50% { transform: rotateY(15deg) skewY(2deg); }
+}
+
+/* Navigation Buttons - Ẩn theo yêu cầu */
+.nav-btn {
+    display: none;
+}
+
+#play-hint {
+    position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%);
+    z-index: 150; font-size: 0.7rem; color: rgba(255,255,255,0.6);
+    letter-spacing: 2px; text-transform: uppercase;
+    text-align: center; width: 80%;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --frame-width: 85vw;
+    }
+    .film-strip-inner {
+        padding: 0 5vw;
+    }
+    .film-frame { 
+        height: 60vh; 
+        margin: 0 3vw;
+        border: none; /* Xóa bỏ viền đen trên mobile */
+    }
+    /* Ẩn lá cờ trên mobile */
+    .hero-flag-wrapper { display: none; }
+
+    /* Điều chỉnh chữ màn hình chào mừng */
+    .welcome-title { font-size: 2.2rem; letter-spacing: 4px; }
+    .welcome-subtitle { font-size: 1.1rem; letter-spacing: 2px; }
+    
+    .frame-text h3 { font-size: 1.4rem; letter-spacing: 2px; }
+    .frame-text p { font-size: 0.9rem; }
+    .nav-btn { width: 40px; height: 40px; font-size: 1rem; }
+}
